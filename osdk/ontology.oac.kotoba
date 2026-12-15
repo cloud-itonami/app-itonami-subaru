@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-subaru
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.subaruconnectivitycommons.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-subaru")
+  (:iri-base "https://itonami.cloud/ns/subaru-connectivity-commons#")
+
+  (class :subaru-connectivity-commons/SatelliteNode
+    (:extends [:kotoba/Resource])
+    (:implements [:subaru-connectivity-commons/DomainGovernedArtifact])
+    (:primary-key :subaru-connectivity-commons/entityId)
+    (:required [:subaru-connectivity-commons/entityId :subaru-connectivity-commons/nodeName :subaru-connectivity-commons/orbitalPlane :subaru-connectivity-commons/launchTimestamp :subaru-connectivity-commons/operationalStatus :subaru-connectivity-commons/linkBudgetDb])
+    (:invariant "A satellite node must have a valid orbital plane and launch timestamp before operational status can be set to true.")
+    (:meaning "governs the lifecycle state transitions of a satellite node from launch through deorbit"))
+
+  (class :subaru-connectivity-commons/CoverageZone
+    (:extends [:kotoba/Resource])
+    (:implements [:subaru-connectivity-commons/DomainGovernedArtifact])
+    (:primary-key :subaru-connectivity-commons/entityId)
+    (:required [:subaru-connectivity-commons/entityId :subaru-connectivity-commons/zoneName :subaru-connectivity-commons/coverageAreaKm2 :subaru-connectivity-commons/minElevationDeg :subaru-connectivity-commons/activeSince])
+    (:invariant "A link budget record is only valid if marginDb is non-negative and isWithinThreshold reflects the computed margin against the commons standa")
+    (:meaning "enforces the commons quality threshold for inter-satellite and ground-to-satellite links"))
+
+  (class :subaru-connectivity-commons/LinkBudgetRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:subaru-connectivity-commons/DomainGovernedArtifact])
+    (:primary-key :subaru-connectivity-commons/entityId)
+    (:required [:subaru-connectivity-commons/entityId :subaru-connectivity-commons/computedAt :subaru-connectivity-commons/signalStrengthDb :subaru-connectivity-commons/noiseFloorDb :subaru-connectivity-commons/marginDb :subaru-connectivity-commons/isWithinThreshold])
+    (:invariant "Stewardship entries must reference a valid stewardDid and cannot be active without a corresponding slot assignment.")
+    (:meaning "ensures that orbital slot assignments and deorbit plans are governed by a valid steward DID"))
+
+  (class :subaru-connectivity-commons/OrbitalStewardshipEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:subaru-connectivity-commons/DomainGovernedArtifact])
+    (:primary-key :subaru-connectivity-commons/entityId)
+    (:required [:subaru-connectivity-commons/entityId :subaru-connectivity-commons/stewardDid :subaru-connectivity-commons/slotAssignment :subaru-connectivity-commons/deorbitScheduledAt :subaru-connectivity-commons/stewardshipActive])
+    (:invariant "For any given datomKey, at most one DatomProjection with isCanonical set to true may exist at a given projectionTimestamp.")
+    (:meaning "guarantees that only one canonical Datom projection exists per datomKey at any given timestamp"))
+
+  (class :subaru-connectivity-commons/DatomProjection
+    (:extends [:kotoba/Resource])
+    (:implements [:subaru-connectivity-commons/DomainGovernedArtifact])
+    (:primary-key :subaru-connectivity-commons/entityId)
+    (:required [:subaru-connectivity-commons/entityId :subaru-connectivity-commons/projectionTimestamp :subaru-connectivity-commons/datomKey :subaru-connectivity-commons/datomValue :subaru-connectivity-commons/isCanonical])
+    (:invariant "A social post must have a valid postAuthorDid and postedAt timestamp; posts marked isPublic must not contain sensitive orbital control data.")
+    (:meaning "ensures social posts within the Subaru actor maintain transparency commitments of the commons charter"))
+
+  (class :subaru-connectivity-commons/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:subaru-connectivity-commons/DomainGovernedArtifact])
+    (:primary-key :subaru-connectivity-commons/entityId)
+    (:required [:subaru-connectivity-commons/entityId :subaru-connectivity-commons/postAuthorDid :subaru-connectivity-commons/postContent :subaru-connectivity-commons/postedAt :subaru-connectivity-commons/isPublic])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A social cell post within the Subaru constellation actor used for community coordination and transparency."))
+
+  (relation :subaru-connectivity-commons/coversZone
+    (:from :subaru-connectivity-commons/SatelliteNode)
+    (:to :subaru-connectivity-commons/CoverageZone)
+    (:foreign-key :subaru-connectivity-commons/entityId))
+
+  (relation :subaru-connectivity-commons/measuresLink
+    (:from :subaru-connectivity-commons/SatelliteNode)
+    (:to :subaru-connectivity-commons/LinkBudgetRecord)
+    (:foreign-key :subaru-connectivity-commons/entityId))
+
+  (relation :subaru-connectivity-commons/governsOrbit
+    (:from :subaru-connectivity-commons/OrbitalStewardshipEntry)
+    (:to :subaru-connectivity-commons/SatelliteNode)
+    (:foreign-key :subaru-connectivity-commons/entityId))
+
+  (relation :subaru-connectivity-commons/projectsDatom
+    (:from :subaru-connectivity-commons/SatelliteNode)
+    (:to :subaru-connectivity-commons/DatomProjection)
+    (:foreign-key :subaru-connectivity-commons/entityId))
+
+  (relation :subaru-connectivity-commons/authoredBy
+    (:from :subaru-connectivity-commons/SocialPost)
+    (:to :subaru-connectivity-commons/OrbitalStewardshipEntry)
+    (:foreign-key :subaru-connectivity-commons/entityId))
+
+  (action :subaru-connectivity-commons/register-satellite-node
+    (:target :subaru-connectivity-commons/SatelliteNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new satellite node into the Subaru constellation with initial orbital and link budget parameters."))
+
+  (action :subaru-connectivity-commons/compute-link-budget
+    (:target :subaru-connectivity-commons/LinkBudgetRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes a new link budget record between a satellite node and a ground station or peer satellite."))
+
+  (action :subaru-connectivity-commons/assign-orbital-stewardship
+    (:target :subaru-connectivity-commons/OrbitalStewardshipEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns or updates orbital stewardship for a satellite node under the commons governance charter."))
+
+  (action :subaru-connectivity-commons/emit-datom-projection
+    (:target :subaru-connectivity-commons/DatomProjection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emits a canonical Datom projection from the Subaru actor state for transparent reconciliation."))
+
+  (action :subaru-connectivity-commons/publish-social-post
+    (:target :subaru-connectivity-commons/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new social post within the Subaru constellation actor for community coordination."))
+
+)
