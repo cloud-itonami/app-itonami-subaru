@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignOrbitalStewardship {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    deorbitScheduledAt: {
-      displayName: 'DeorbitScheduledAt';
+    decisionScope: {
+      displayName: 'DecisionScope';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,23 +53,35 @@ export namespace assignOrbitalStewardship {
       nullable: false;
       type: 'string';
     };
-    slotAssignment: {
-      displayName: 'SlotAssignment';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewedAt: {
+      displayName: 'ReviewedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     stewardDid: {
       displayName: 'StewardDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    stewardshipActive: {
-      displayName: 'StewardshipActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +98,14 @@ export namespace assignOrbitalStewardship {
   };
 
   /**
-   * Assigns or updates orbital stewardship for a satellite node under the commons governance charter.
+   * Assigns stewardship responsibility for a satellite node to a steward identified by DID, with approval gating.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deorbitScheduledAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly decisionScope: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +115,15 @@ export namespace assignOrbitalStewardship {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly slotAssignment: ActionParam.PrimitiveType<'string'>;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly stewardDid: ActionParam.PrimitiveType<'string'>;
-
-    readonly stewardshipActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace assignOrbitalStewardship {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns or updates orbital stewardship for a satellite node under the commons governance charter.
+     * Assigns stewardship responsibility for a satellite node to a steward identified by DID, with approval gating.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignOrbitalStewardship.Params,
@@ -124,28 +148,31 @@ export namespace assignOrbitalStewardship {
 }
 
 /**
- * Assigns or updates orbital stewardship for a satellite node under the commons governance charter.
+ * Assigns stewardship responsibility for a satellite node to a steward identified by DID, with approval gating.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} deorbitScheduledAt
+ * @param {ActionParam.PrimitiveType<"string">} decisionScope
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} slotAssignment
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
  * @param {ActionParam.PrimitiveType<"string">} stewardDid
- * @param {ActionParam.PrimitiveType<"boolean">} [stewardshipActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignOrbitalStewardship extends ActionDefinition<assignOrbitalStewardship.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignOrbitalStewardship';
-    description: 'Assigns or updates orbital stewardship for a satellite node under the commons governance charter.';
+    description: 'Assigns stewardship responsibility for a satellite node to a steward identified by DID, with approval gating.';
     displayName: 'Assign Orbital Stewardship';
     modifiedEntities: {
       OrbitalStewardshipEntry: {

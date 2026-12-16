@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialPost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    isPublic: {
-      displayName: 'IsPublic';
+    isPublished: {
+      displayName: 'IsPublished';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     postAuthorDid: {
       displayName: 'PostAuthorDid';
@@ -59,11 +71,17 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    postedAt: {
-      displayName: 'PostedAt';
+    publishedAt: {
+      displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace publishSocialPost {
   };
 
   /**
-   * Publishes a new social post within the Subaru constellation actor for community coordination.
+   * Publishes a social communication post from the Subaru constellation for public transparency and community engagement.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace publishSocialPost {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly postAuthorDid: ActionParam.PrimitiveType<'string'>;
 
     readonly postContent: ActionParam.PrimitiveType<'string'>;
 
-    readonly postedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace publishSocialPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a new social post within the Subaru constellation actor for community coordination.
+     * Publishes a social communication post from the Subaru constellation for public transparency and community engagement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialPost.Params,
@@ -124,28 +148,31 @@ export namespace publishSocialPost {
 }
 
 /**
- * Publishes a new social post within the Subaru constellation actor for community coordination.
+ * Publishes a social communication post from the Subaru constellation for public transparency and community engagement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublic]
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} postAuthorDid
  * @param {ActionParam.PrimitiveType<"string">} postContent
- * @param {ActionParam.PrimitiveType<"timestamp">} postedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialPost extends ActionDefinition<publishSocialPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialPost';
-    description: 'Publishes a new social post within the Subaru constellation actor for community coordination.';
+    description: 'Publishes a social communication post from the Subaru constellation for public transparency and community engagement.';
     displayName: 'Publish Social Post';
     modifiedEntities: {
       SocialPost: {

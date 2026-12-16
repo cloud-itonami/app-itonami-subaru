@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-subaru
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.subaruconnectivitycommons.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-subaru")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 540)
+    (:md/sha256 "df238cfba651585f1d6276e985b5599c6c95dfc9abff9e3e99b8951cb992762c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 683)
+    (:md/sha256 "4d9baca333d1ca1bfa5d183739f2bd4efa45f5b236ab117d68afc476db0c37ab"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/RUNBOOK-LIVE.md")
+    (:md/role :doc)
+    (:md/bytes 3292)
+    (:md/sha256 "491b8c683cb64d36a79ec0888d1159d5fb9d367374918881b6934c64998a1c81"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 3693)
+    (:md/sha256 "d28e09840dfd8a0b737a3a341e6cc5be1a4ef671aeac65214d1112be00152fc2"))
+
+)

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SatelliteNode } from './SatelliteNode.js';
-import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +17,32 @@ import type {
 
 export namespace OrbitalStewardshipEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deorbitScheduledAt'
+    | 'decisionScope'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'slotAssignment'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewedAt'
     | 'stewardDid'
-    | 'stewardshipActive'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorStewardship: $SingleLinkAccessor<SocialPost>;
-    readonly governedSatellites: SatelliteNode.ObjectSet;
+    readonly stewardedNodes: SatelliteNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +52,9 @@ export namespace OrbitalStewardshipEntry {
     /**
      *   property status: active
      *
-     *   display name: 'DeorbitScheduledAt'
+     *   display name: 'DecisionScope'
      */
-    readonly deorbitScheduledAt: $PropType['timestamp'] | undefined;
+    readonly decisionScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +82,33 @@ export namespace OrbitalStewardshipEntry {
     /**
      *   property status: active
      *
-     *   display name: 'SlotAssignment'
+     *   display name: 'IsApproved'
      */
-    readonly slotAssignment: $PropType['string'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewedAt'
+     */
+    readonly reviewedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StewardDid'
      */
     readonly stewardDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StewardshipActive'
-     */
-    readonly stewardshipActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface OrbitalStewardshipEntry extends $ObjectTypeDefinition {
     strictProps: OrbitalStewardshipEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OrbitalStewardshipEntry';
-    description: 'A stewardship record governing orbital slot allocation and deorbit planning for a satellite node.';
+    description: 'A governance record tracking stewardship responsibilities and decisions for orbital assets.';
     displayName: 'Orbital Stewardship Entry';
     icon: {
       type: 'blueprint';
@@ -141,19 +160,24 @@ export interface OrbitalStewardshipEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorStewardship: $ObjectMetadata.Link<SocialPost, false>;
-      governedSatellites: $ObjectMetadata.Link<SatelliteNode, true>;
+      stewardedNodes: $ObjectMetadata.Link<SatelliteNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +187,9 @@ export interface OrbitalStewardshipEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeorbitScheduledAt'
+       *   display name: 'DecisionScope'
        */
-      deorbitScheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      decisionScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +217,33 @@ export interface OrbitalStewardshipEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SlotAssignment'
+       *   display name: 'IsApproved'
        */
-      slotAssignment: $PropertyDef<'string', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewedAt'
+       */
+      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StewardDid'
        */
       stewardDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StewardshipActive'
-       */
-      stewardshipActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

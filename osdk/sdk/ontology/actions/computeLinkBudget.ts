@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeLinkBudget {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    antennaGainDb: {
+      displayName: 'AntennaGainDb';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     computedAt: {
       displayName: 'ComputedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     createdAt: {
@@ -41,32 +53,38 @@ export namespace computeLinkBudget {
       nullable: false;
       type: 'string';
     };
+    freeSpaceLossDb: {
+      displayName: 'FreeSpaceLossDb';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    frequencyBand: {
+      displayName: 'FrequencyBand';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isWithinThreshold: {
-      displayName: 'IsWithinThreshold';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    marginDb: {
-      displayName: 'MarginDb';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    noiseFloorDb: {
-      displayName: 'NoiseFloorDb';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    signalStrengthDb: {
-      displayName: 'SignalStrengthDb';
+    txPowerDbm: {
+      displayName: 'TxPowerDbm';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,10 +104,14 @@ export namespace computeLinkBudget {
   };
 
   /**
-   * Computes a new link budget record between a satellite node and a ground station or peer satellite.
+   * Computes a link budget record for a satellite-to-ground communication path using frequency, power, gain, and loss parameters.
    */
   export interface Params {
-    readonly computedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly antennaGainDb: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +121,17 @@ export namespace computeLinkBudget {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly freeSpaceLossDb?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly frequencyBand: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWithinThreshold?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly marginDb?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly noiseFloorDb: ActionParam.PrimitiveType<'double'>;
-
-    readonly signalStrengthDb: ActionParam.PrimitiveType<'double'>;
+    readonly txPowerDbm: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace computeLinkBudget {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Computes a new link budget record between a satellite node and a ground station or peer satellite.
+     * Computes a link budget record for a satellite-to-ground communication path using frequency, power, gain, and loss parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeLinkBudget.Params,
@@ -132,29 +156,32 @@ export namespace computeLinkBudget {
 }
 
 /**
- * Computes a new link budget record between a satellite node and a ground station or peer satellite.
+ * Computes a link budget record for a satellite-to-ground communication path using frequency, power, gain, and loss parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} computedAt
+ * @param {ActionParam.PrimitiveType<"double">} antennaGainDb
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [freeSpaceLossDb]
+ * @param {ActionParam.PrimitiveType<"string">} frequencyBand
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWithinThreshold]
- * @param {ActionParam.PrimitiveType<"double">} [marginDb]
- * @param {ActionParam.PrimitiveType<"double">} noiseFloorDb
- * @param {ActionParam.PrimitiveType<"double">} signalStrengthDb
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} txPowerDbm
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeLinkBudget extends ActionDefinition<computeLinkBudget.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeLinkBudget';
-    description: 'Computes a new link budget record between a satellite node and a ground station or peer satellite.';
+    description: 'Computes a link budget record for a satellite-to-ground communication path using frequency, power, gain, and loss parameters.';
     displayName: 'Compute Link Budget';
     modifiedEntities: {
       LinkBudgetRecord: {
