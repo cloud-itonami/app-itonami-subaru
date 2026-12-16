@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSatelliteNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    altitudeKm: {
+      displayName: 'AltitudeKm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,34 +53,40 @@ export namespace registerSatelliteNode {
       nullable: false;
       type: 'string';
     };
-    launchTimestamp: {
-      displayName: 'LaunchTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    linkBudgetDb: {
-      displayName: 'LinkBudgetDb';
+    isOperational: {
+      displayName: 'IsOperational';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'boolean';
     };
-    nodeName: {
-      displayName: 'NodeName';
+    lastTelemetryAt: {
+      displayName: 'LastTelemetryAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    nodeDesignation: {
+      displayName: 'NodeDesignation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    operationalStatus: {
-      displayName: 'OperationalStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     orbitalPlane: {
       displayName: 'OrbitalPlane';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +104,13 @@ export namespace registerSatelliteNode {
   };
 
   /**
-   * Registers a new satellite node into the Subaru constellation with initial orbital and link budget parameters.
+   * Registers a new satellite node into the Subaru constellation with orbital parameters and operational status.
    */
   export interface Params {
+    readonly altitudeKm: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +121,17 @@ export namespace registerSatelliteNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly launchTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly linkBudgetDb?: ActionParam.PrimitiveType<'double'> | null;
+    readonly lastTelemetryAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly nodeName: ActionParam.PrimitiveType<'string'>;
+    readonly nodeDesignation: ActionParam.PrimitiveType<'string'>;
 
-    readonly operationalStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly orbitalPlane: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerSatelliteNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new satellite node into the Subaru constellation with initial orbital and link budget parameters.
+     * Registers a new satellite node into the Subaru constellation with orbital parameters and operational status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSatelliteNode.Params,
@@ -132,29 +156,32 @@ export namespace registerSatelliteNode {
 }
 
 /**
- * Registers a new satellite node into the Subaru constellation with initial orbital and link budget parameters.
+ * Registers a new satellite node into the Subaru constellation with orbital parameters and operational status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} altitudeKm
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} launchTimestamp
- * @param {ActionParam.PrimitiveType<"double">} [linkBudgetDb]
- * @param {ActionParam.PrimitiveType<"string">} nodeName
- * @param {ActionParam.PrimitiveType<"boolean">} [operationalStatus]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastTelemetryAt]
+ * @param {ActionParam.PrimitiveType<"string">} nodeDesignation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} orbitalPlane
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSatelliteNode extends ActionDefinition<registerSatelliteNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSatelliteNode';
-    description: 'Registers a new satellite node into the Subaru constellation with initial orbital and link budget parameters.';
+    description: 'Registers a new satellite node into the Subaru constellation with orbital parameters and operational status.';
     displayName: 'Register Satellite Node';
     modifiedEntities: {
       SatelliteNode: {

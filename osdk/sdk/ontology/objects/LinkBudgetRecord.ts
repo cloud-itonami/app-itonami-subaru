@@ -17,24 +17,39 @@ import type {
 
 export namespace LinkBudgetRecord {
   export type PropertyKeys =
+    | 'antennaGainDb'
+    | 'canonicalTargetId'
     | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'freeSpaceLossDb'
+    | 'frequencyBand'
     | 'governanceStatus'
-    | 'isWithinThreshold'
-    | 'marginDb'
-    | 'noiseFloorDb'
-    | 'signalStrengthDb'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'txPowerDbm'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly measuredBySatellite: $SingleLinkAccessor<SatelliteNode>;
+    readonly sourceNode: $SingleLinkAccessor<SatelliteNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AntennaGainDb'
+     */
+    readonly antennaGainDb: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +83,39 @@ export namespace LinkBudgetRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FreeSpaceLossDb'
+     */
+    readonly freeSpaceLossDb: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FrequencyBand'
+     */
+    readonly frequencyBand: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWithinThreshold: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MarginDb'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly marginDb: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoiseFloorDb'
+     *   display name: 'TxPowerDbm'
      */
-    readonly noiseFloorDb: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SignalStrengthDb'
-     */
-    readonly signalStrengthDb: $PropType['double'] | undefined;
+    readonly txPowerDbm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface LinkBudgetRecord extends $ObjectTypeDefinition {
     strictProps: LinkBudgetRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LinkBudgetRecord';
-    description: 'A computed link budget measurement between a satellite node and a ground station or peer satellite.';
+    description: 'Computed link budget parameters for a satellite-to-ground communication path.';
     displayName: 'Link Budget Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface LinkBudgetRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      measuredBySatellite: $ObjectMetadata.Link<SatelliteNode, false>;
+      sourceNode: $ObjectMetadata.Link<SatelliteNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AntennaGainDb'
+       */
+      antennaGainDb: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +224,39 @@ export interface LinkBudgetRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FreeSpaceLossDb'
+       */
+      freeSpaceLossDb: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FrequencyBand'
+       */
+      frequencyBand: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      isWithinThreshold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarginDb'
+       *   display name: 'RepositoryAnchorId'
        */
-      marginDb: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoiseFloorDb'
+       *   display name: 'TxPowerDbm'
        */
-      noiseFloorDb: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SignalStrengthDb'
-       */
-      signalStrengthDb: $PropertyDef<'double', 'nullable', 'single'>;
+      txPowerDbm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

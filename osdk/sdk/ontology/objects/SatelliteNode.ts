@@ -5,6 +5,8 @@ import type { CoverageZone } from './CoverageZone.js';
 import type { LinkBudgetRecord } from './LinkBudgetRecord.js';
 import type { OrbitalStewardshipEntry } from './OrbitalStewardshipEntry.js';
 import type { DatomProjection } from './DatomProjection.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +22,44 @@ import type {
 
 export namespace SatelliteNode {
   export type PropertyKeys =
+    | 'altitudeKm'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'launchTimestamp'
-    | 'linkBudgetDb'
-    | 'nodeName'
-    | 'operationalStatus'
+    | 'isOperational'
+    | 'lastTelemetryAt'
+    | 'nodeDesignation'
+    | 'ontologyVerificationState'
     | 'orbitalPlane'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly budgetRecords: LinkBudgetRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly coveredZones: CoverageZone.ObjectSet;
     readonly datomProjections: DatomProjection.ObjectSet;
-    readonly governingEntry: $SingleLinkAccessor<OrbitalStewardshipEntry>;
-    readonly linkBudgetRecords: LinkBudgetRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly stewardshipEntry: $SingleLinkAccessor<OrbitalStewardshipEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AltitudeKm'
+     */
+    readonly altitudeKm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +93,39 @@ export namespace SatelliteNode {
     /**
      *   property status: active
      *
-     *   display name: 'LaunchTimestamp'
+     *   display name: 'IsOperational'
      */
-    readonly launchTimestamp: $PropType['timestamp'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkBudgetDb'
+     *   display name: 'LastTelemetryAt'
      */
-    readonly linkBudgetDb: $PropType['double'] | undefined;
+    readonly lastTelemetryAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeName'
+     *   display name: 'NodeDesignation'
      */
-    readonly nodeName: $PropType['string'] | undefined;
+    readonly nodeDesignation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationalStatus: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OrbitalPlane'
      */
     readonly orbitalPlane: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +168,7 @@ export interface SatelliteNode extends $ObjectTypeDefinition {
     strictProps: SatelliteNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SatelliteNode';
-    description: 'A physical satellite within the Subaru constellation operating under the transparent connectivity commons charter.';
+    description: 'A registered orbital node within the Subaru constellation, tracking hardware identity and operational status.';
     displayName: 'Satellite Node';
     icon: {
       type: 'blueprint';
@@ -152,21 +177,35 @@ export interface SatelliteNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      budgetRecords: $ObjectMetadata.Link<LinkBudgetRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       coveredZones: $ObjectMetadata.Link<CoverageZone, true>;
       datomProjections: $ObjectMetadata.Link<DatomProjection, true>;
-      governingEntry: $ObjectMetadata.Link<OrbitalStewardshipEntry, false>;
-      linkBudgetRecords: $ObjectMetadata.Link<LinkBudgetRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      stewardshipEntry: $ObjectMetadata.Link<OrbitalStewardshipEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AltitudeKm'
+       */
+      altitudeKm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +239,39 @@ export interface SatelliteNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LaunchTimestamp'
+       *   display name: 'IsOperational'
        */
-      launchTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkBudgetDb'
+       *   display name: 'LastTelemetryAt'
        */
-      linkBudgetDb: $PropertyDef<'double', 'nullable', 'single'>;
+      lastTelemetryAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeName'
+       *   display name: 'NodeDesignation'
        */
-      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeDesignation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      operationalStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OrbitalPlane'
        */
       orbitalPlane: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

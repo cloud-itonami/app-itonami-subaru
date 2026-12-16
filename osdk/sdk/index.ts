@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CoverageZone,
   DatomProjection,
+  RepositoryAnchor,
   LinkBudgetRecord,
+  SekaiShushuDomain,
   OrbitalStewardshipEntry,
   SatelliteNode,
   SocialPost,

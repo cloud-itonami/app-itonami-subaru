@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SatelliteNode } from './SatelliteNode.js';
+import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace DatomProjection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomKey'
-    | 'datomValue'
     | 'egressPermitted'
+    | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCanonical'
-    | 'projectionTimestamp'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'projectionDigest'
+    | 'repositoryAnchorId'
+    | 'sourceActor'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly projectedBySatellite: $SingleLinkAccessor<SatelliteNode>;
+    readonly projectingNode: $SingleLinkAccessor<SatelliteNode>;
+    readonly socialPosts: SocialPost.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,21 +54,15 @@ export namespace DatomProjection {
     /**
      *   property status: active
      *
-     *   display name: 'DatomKey'
-     */
-    readonly datomKey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomValue'
-     */
-    readonly datomValue: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EmittedAt'
+     */
+    readonly emittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +84,33 @@ export namespace DatomProjection {
     /**
      *   property status: active
      *
-     *   display name: 'IsCanonical'
+     *   display name: 'IsVerified'
      */
-    readonly isCanonical: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectionTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly projectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProjectionDigest'
+     */
+    readonly projectionDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceActor'
+     */
+    readonly sourceActor: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface DatomProjection extends $ObjectTypeDefinition {
     strictProps: DatomProjection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomProjection';
-    description: 'A canonical Datom projection emitted by the Subaru actor for transparent state reconciliation.';
+    description: 'A canonical Datom projection emitted from the constellation for transparent audit and replay.';
     displayName: 'Datom Projection';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface DatomProjection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      projectedBySatellite: $ObjectMetadata.Link<SatelliteNode, false>;
+      projectingNode: $ObjectMetadata.Link<SatelliteNode, false>;
+      socialPosts: $ObjectMetadata.Link<SocialPost, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,21 +190,15 @@ export interface DatomProjection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DatomKey'
-       */
-      datomKey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomValue'
-       */
-      datomValue: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EmittedAt'
+       */
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +220,33 @@ export interface DatomProjection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCanonical'
+       *   display name: 'IsVerified'
        */
-      isCanonical: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectionTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      projectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProjectionDigest'
+       */
+      projectionDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceActor'
+       */
+      sourceActor: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

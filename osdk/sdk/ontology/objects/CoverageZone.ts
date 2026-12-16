@@ -17,35 +17,33 @@ import type {
 
 export namespace CoverageZone {
   export type PropertyKeys =
-    | 'activeSince'
-    | 'coverageAreaKm2'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'lastUpdatedAt'
     | 'minElevationDeg'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signalQualityDb'
     | 'updatedAt'
     | 'validationDigest'
     | 'zoneName';
 
   export interface Links {
-    readonly coveringSatellites: $SingleLinkAccessor<SatelliteNode>;
+    readonly coveringNodes: $SingleLinkAccessor<SatelliteNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveSince'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeSince: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoverageAreaKm2'
-     */
-    readonly coverageAreaKm2: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +77,39 @@ export namespace CoverageZone {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdatedAt'
+     */
+    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MinElevationDeg'
      */
     readonly minElevationDeg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalQualityDb'
+     */
+    readonly signalQualityDb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface CoverageZone extends $ObjectTypeDefinition {
     strictProps: CoverageZone.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageZone';
-    description: 'A geographic region covered by one or more satellite nodes within the constellation.';
+    description: 'A geographic region covered by one or more satellite nodes, with signal quality metrics.';
     displayName: 'Coverage Zone';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface CoverageZone extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringSatellites: $ObjectMetadata.Link<SatelliteNode, false>;
+      coveringNodes: $ObjectMetadata.Link<SatelliteNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,9 @@ export interface CoverageZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveSince'
+       *   display name: 'CanonicalTargetId'
        */
-      activeSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoverageAreaKm2'
-       */
-      coverageAreaKm2: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +218,39 @@ export interface CoverageZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdatedAt'
+       */
+      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MinElevationDeg'
        */
       minElevationDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalQualityDb'
+       */
+      signalQualityDb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

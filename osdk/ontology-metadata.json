@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-orbital-stewardship": {
       "apiName": "assign-orbital-stewardship",
-      "description": "Assigns or updates orbital stewardship for a satellite node under the commons governance charter.",
+      "description": "Assigns stewardship responsibility for a satellite node to a steward identified by DID, with approval gating.",
       "displayName": "Assign Orbital Stewardship",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "deorbitScheduledAt": {
+        "decisionScope": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DeorbitScheduledAt",
+          "displayName": "DecisionScope",
           "required": true,
           "typeClasses": []
         },
@@ -109,13 +118,40 @@
             }
           }
         },
-        "slotAssignment": {
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SlotAssignment",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewedAt",
+          "required": false,
           "typeClasses": []
         },
         "stewardDid": {
@@ -125,15 +161,6 @@
           "description": "",
           "displayName": "StewardDid",
           "required": true,
-          "typeClasses": []
-        },
-        "stewardshipActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "StewardshipActive",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "compute-link-budget": {
       "apiName": "compute-link-budget",
-      "description": "Computes a new link budget record between a satellite node and a ground station or peer satellite.",
+      "description": "Computes a link budget record for a satellite-to-ground communication path using frequency, power, gain, and loss parameters.",
       "displayName": "Compute Link Budget",
       "operations": [
         {
@@ -169,13 +196,31 @@
         }
       ],
       "parameters": {
+        "antennaGainDb": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AntennaGainDb",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "computedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ComputedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -232,6 +277,24 @@
             }
           }
         },
+        "freeSpaceLossDb": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FreeSpaceLossDb",
+          "required": false,
+          "typeClasses": []
+        },
+        "frequencyBand": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FrequencyBand",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -267,39 +330,30 @@
             }
           }
         },
-        "isWithinThreshold": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsWithinThreshold",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "marginDb": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MarginDb",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "noiseFloorDb": {
+        "txPowerDbm": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "NoiseFloorDb",
-          "required": true,
-          "typeClasses": []
-        },
-        "signalStrengthDb": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SignalStrengthDb",
+          "displayName": "TxPowerDbm",
           "required": true,
           "typeClasses": []
         },
@@ -327,7 +381,7 @@
     },
     "emit-datom-projection": {
       "apiName": "emit-datom-projection",
-      "description": "Emits a canonical Datom projection from the Subaru actor state for transparent reconciliation.",
+      "description": "Emits a canonical Datom projection from the constellation state for transparent audit and deterministic replay.",
       "displayName": "Emit Datom Projection",
       "operations": [
         {
@@ -336,30 +390,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomKey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomKey",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomValue": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomValue",
           "required": true,
           "typeClasses": []
         },
@@ -370,6 +415,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "emittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -443,21 +497,48 @@
             }
           }
         },
-        "isCanonical": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCanonical",
+          "displayName": "IsVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "projectionTimestamp": {
+        "projectionDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ProjectionTimestamp",
+          "displayName": "ProjectionDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceActor": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceActor",
           "required": true,
           "typeClasses": []
         },
@@ -485,7 +566,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Publishes a new social post within the Subaru constellation actor for community coordination.",
+      "description": "Publishes a social communication post from the Subaru constellation for public transparency and community engagement.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -494,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -583,12 +673,21 @@
             }
           }
         },
-        "isPublic": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublic",
+          "displayName": "IsPublished",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -610,13 +709,22 @@
           "required": true,
           "typeClasses": []
         },
-        "postedAt": {
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PostedAt",
-          "required": true,
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -643,7 +751,7 @@
     },
     "register-satellite-node": {
       "apiName": "register-satellite-node",
-      "description": "Registers a new satellite node into the Subaru constellation with initial orbital and link budget parameters.",
+      "description": "Registers a new satellite node into the Subaru constellation with orbital parameters and operational status.",
       "displayName": "Register Satellite Node",
       "operations": [
         {
@@ -652,6 +760,24 @@
         }
       ],
       "parameters": {
+        "altitudeKm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AltitudeKm",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -741,39 +867,39 @@
             }
           }
         },
-        "launchTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LaunchTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "linkBudgetDb": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LinkBudgetDb",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeName",
-          "required": true,
-          "typeClasses": []
-        },
-        "operationalStatus": {
+        "isOperational": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "OperationalStatus",
+          "displayName": "IsOperational",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastTelemetryAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastTelemetryAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "nodeDesignation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeDesignation",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -784,6 +910,15 @@
           "description": "",
           "displayName": "OrbitalPlane",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -811,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-subaru under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageZone": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,9 +1057,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveringSatellites",
+          "apiName": "coveringNodes",
           "cardinality": "ONE",
-          "displayName": "coveringSatellites",
+          "displayName": "coveringNodes",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SatelliteNode.covers-zone.CoverageZone",
           "objectTypeApiName": "SatelliteNode",
@@ -943,7 +1070,7 @@
         "aliases": [],
         "apiName": "CoverageZone",
         "datasources": [],
-        "description": "A geographic region covered by one or more satellite nodes within the constellation.",
+        "description": "A geographic region covered by one or more satellite nodes, with signal quality metrics.",
         "displayName": "Coverage Zone",
         "icon": {
           "color": "#2D72D2",
@@ -953,24 +1080,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeSince": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ActiveSince",
-            "rid": "ri.CoverageZone.activeSince",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "coverageAreaKm2": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CoverageAreaKm2",
-            "rid": "ri.CoverageZone.coverageAreaKm2",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageZone.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1037,12 +1152,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.CoverageZone.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdatedAt",
+            "rid": "ri.CoverageZone.lastUpdatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "minElevationDeg": {
             "dataType": {
               "type": "double"
             },
             "displayName": "MinElevationDeg",
             "rid": "ri.CoverageZone.minElevationDeg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageZone.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageZone.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalQualityDb": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SignalQualityDb",
+            "rid": "ri.CoverageZone.signalQualityDb",
             "status": {
               "type": "active"
             },
@@ -1095,7 +1270,7 @@
     "DatomProjection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1104,12 +1279,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "projectedBySatellite",
+          "apiName": "projectingNode",
           "cardinality": "ONE",
-          "displayName": "projectedBySatellite",
+          "displayName": "projectingNode",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SatelliteNode.projects-datom.DatomProjection",
           "objectTypeApiName": "SatelliteNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "socialPosts",
+          "cardinality": "MANY",
+          "displayName": "socialPosts",
+          "linkTypeRid": "ri.DatomProjection.announces-via.SocialPost",
+          "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
       ],
@@ -1117,7 +1300,7 @@
         "aliases": [],
         "apiName": "DatomProjection",
         "datasources": [],
-        "description": "A canonical Datom projection emitted by the Subaru actor for transparent state reconciliation.",
+        "description": "A canonical Datom projection emitted from the constellation for transparent audit and replay.",
         "displayName": "Datom Projection",
         "icon": {
           "color": "#2D72D2",
@@ -1127,6 +1310,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomProjection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1139,36 +1334,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomKey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomKey",
-            "rid": "ri.DatomProjection.datomKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomValue": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomValue",
-            "rid": "ri.DatomProjection.datomValue",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DatomProjection.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EmittedAt",
+            "rid": "ri.DatomProjection.emittedAt",
             "status": {
               "type": "active"
             },
@@ -1211,24 +1394,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCanonical": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCanonical",
-            "rid": "ri.DatomProjection.isCanonical",
+            "displayName": "IsVerified",
+            "rid": "ri.DatomProjection.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "projectionTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProjectionTimestamp",
-            "rid": "ri.DatomProjection.projectionTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomProjection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "projectionDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProjectionDigest",
+            "rid": "ri.DatomProjection.projectionDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomProjection.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceActor": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceActor",
+            "rid": "ri.DatomProjection.sourceActor",
             "status": {
               "type": "active"
             },
@@ -1269,7 +1488,7 @@
     "LinkBudgetRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1278,11 +1497,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "measuredBySatellite",
+          "apiName": "sourceNode",
           "cardinality": "ONE",
-          "displayName": "measuredBySatellite",
+          "displayName": "sourceNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SatelliteNode.measures-link.LinkBudgetRecord",
+          "linkTypeRid": "ri.SatelliteNode.computes-budget.LinkBudgetRecord",
           "objectTypeApiName": "SatelliteNode",
           "status": "ACTIVE"
         }
@@ -1291,7 +1510,7 @@
         "aliases": [],
         "apiName": "LinkBudgetRecord",
         "datasources": [],
-        "description": "A computed link budget measurement between a satellite node and a ground station or peer satellite.",
+        "description": "Computed link budget parameters for a satellite-to-ground communication path.",
         "displayName": "Link Budget Record",
         "icon": {
           "color": "#2D72D2",
@@ -1301,6 +1520,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "antennaGainDb": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AntennaGainDb",
+            "rid": "ri.LinkBudgetRecord.antennaGainDb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LinkBudgetRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "computedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1361,6 +1604,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "freeSpaceLossDb": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FreeSpaceLossDb",
+            "rid": "ri.LinkBudgetRecord.freeSpaceLossDb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "frequencyBand": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FrequencyBand",
+            "rid": "ri.LinkBudgetRecord.frequencyBand",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1373,48 +1640,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isWithinThreshold": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsWithinThreshold",
-            "rid": "ri.LinkBudgetRecord.isWithinThreshold",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LinkBudgetRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "marginDb": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MarginDb",
-            "rid": "ri.LinkBudgetRecord.marginDb",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LinkBudgetRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "noiseFloorDb": {
+          "txPowerDbm": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NoiseFloorDb",
-            "rid": "ri.LinkBudgetRecord.noiseFloorDb",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signalStrengthDb": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SignalStrengthDb",
-            "rid": "ri.LinkBudgetRecord.signalStrengthDb",
+            "displayName": "TxPowerDbm",
+            "rid": "ri.LinkBudgetRecord.txPowerDbm",
             "status": {
               "type": "active"
             },
@@ -1455,7 +1710,7 @@
     "OrbitalStewardshipEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1464,20 +1719,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedSatellites",
+          "apiName": "stewardedNodes",
           "cardinality": "MANY",
-          "displayName": "governedSatellites",
-          "linkTypeRid": "ri.OrbitalStewardshipEntry.governs-orbit.SatelliteNode",
+          "displayName": "stewardedNodes",
+          "linkTypeRid": "ri.OrbitalStewardshipEntry.stewards-node.SatelliteNode",
           "objectTypeApiName": "SatelliteNode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "authorStewardship",
-          "cardinality": "ONE",
-          "displayName": "authorStewardship",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPost.authored-by.OrbitalStewardshipEntry",
-          "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
       ],
@@ -1485,7 +1731,7 @@
         "aliases": [],
         "apiName": "OrbitalStewardshipEntry",
         "datasources": [],
-        "description": "A stewardship record governing orbital slot allocation and deorbit planning for a satellite node.",
+        "description": "A governance record tracking stewardship responsibilities and decisions for orbital assets.",
         "displayName": "Orbital Stewardship Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1495,6 +1741,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrbitalStewardshipEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1507,12 +1765,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deorbitScheduledAt": {
+          "decisionScope": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DeorbitScheduledAt",
-            "rid": "ri.OrbitalStewardshipEntry.deorbitScheduledAt",
+            "displayName": "DecisionScope",
+            "rid": "ri.OrbitalStewardshipEntry.decisionScope",
             "status": {
               "type": "active"
             },
@@ -1567,12 +1825,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "slotAssignment": {
+          "isApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsApproved",
+            "rid": "ri.OrbitalStewardshipEntry.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SlotAssignment",
-            "rid": "ri.OrbitalStewardshipEntry.slotAssignment",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrbitalStewardshipEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrbitalStewardshipEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReviewedAt",
+            "rid": "ri.OrbitalStewardshipEntry.reviewedAt",
             "status": {
               "type": "active"
             },
@@ -1585,18 +1879,6 @@
             },
             "displayName": "StewardDid",
             "rid": "ri.OrbitalStewardshipEntry.stewardDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stewardshipActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "StewardshipActive",
-            "rid": "ri.OrbitalStewardshipEntry.stewardshipActive",
             "status": {
               "type": "active"
             },
@@ -1637,7 +1919,7 @@
     "SatelliteNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1654,19 +1936,19 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "linkBudgetRecords",
+          "apiName": "budgetRecords",
           "cardinality": "MANY",
-          "displayName": "linkBudgetRecords",
-          "linkTypeRid": "ri.SatelliteNode.measures-link.LinkBudgetRecord",
+          "displayName": "budgetRecords",
+          "linkTypeRid": "ri.SatelliteNode.computes-budget.LinkBudgetRecord",
           "objectTypeApiName": "LinkBudgetRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingEntry",
+          "apiName": "stewardshipEntry",
           "cardinality": "ONE",
-          "displayName": "governingEntry",
+          "displayName": "stewardshipEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OrbitalStewardshipEntry.governs-orbit.SatelliteNode",
+          "linkTypeRid": "ri.OrbitalStewardshipEntry.stewards-node.SatelliteNode",
           "objectTypeApiName": "OrbitalStewardshipEntry",
           "status": "ACTIVE"
         },
@@ -1677,13 +1959,31 @@
           "linkTypeRid": "ri.SatelliteNode.projects-datom.DatomProjection",
           "objectTypeApiName": "DatomProjection",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.subaru-connectivity-commons-to-repository-anchor.SatelliteNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.subaru-connectivity-commons-to-canonical-parent.SatelliteNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "SatelliteNode",
         "datasources": [],
-        "description": "A physical satellite within the Subaru constellation operating under the transparent connectivity commons charter.",
+        "description": "A registered orbital node within the Subaru constellation, tracking hardware identity and operational status.",
         "displayName": "Satellite Node",
         "icon": {
           "color": "#2D72D2",
@@ -1693,6 +1993,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "altitudeKm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AltitudeKm",
+            "rid": "ri.SatelliteNode.altitudeKm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SatelliteNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1753,48 +2077,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "launchTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LaunchTimestamp",
-            "rid": "ri.SatelliteNode.launchTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "linkBudgetDb": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LinkBudgetDb",
-            "rid": "ri.SatelliteNode.linkBudgetDb",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "nodeName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "NodeName",
-            "rid": "ri.SatelliteNode.nodeName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "operationalStatus": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "OperationalStatus",
-            "rid": "ri.SatelliteNode.operationalStatus",
+            "displayName": "IsOperational",
+            "rid": "ri.SatelliteNode.isOperational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastTelemetryAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastTelemetryAt",
+            "rid": "ri.SatelliteNode.lastTelemetryAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeDesignation": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeDesignation",
+            "rid": "ri.SatelliteNode.nodeDesignation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SatelliteNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1807,6 +2131,18 @@
             },
             "displayName": "OrbitalPlane",
             "rid": "ri.SatelliteNode.orbitalPlane",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SatelliteNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1847,7 +2183,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1856,11 +2192,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "authoredPosts",
-          "cardinality": "MANY",
-          "displayName": "authoredPosts",
-          "linkTypeRid": "ri.SocialPost.authored-by.OrbitalStewardshipEntry",
-          "objectTypeApiName": "OrbitalStewardshipEntry",
+          "apiName": "sourceProjection",
+          "cardinality": "ONE",
+          "displayName": "sourceProjection",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DatomProjection.announces-via.SocialPost",
+          "objectTypeApiName": "DatomProjection",
           "status": "ACTIVE"
         }
       ],
@@ -1868,7 +2205,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A social cell post within the Subaru constellation actor used for community coordination and transparency.",
+        "description": "A public social communication post from the Subaru constellation, used for transparency and community engagement.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1878,6 +2215,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1938,12 +2287,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublic": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublic",
-            "rid": "ri.SocialPost.isPublic",
+            "displayName": "IsPublished",
+            "rid": "ri.SocialPost.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1974,12 +2335,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postedAt": {
+          "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PostedAt",
-            "rid": "ri.SocialPost.postedAt",
+            "displayName": "PublishedAt",
+            "rid": "ri.SocialPost.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2016,54 +2389,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "subaruConnectivityCommonsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "subaruConnectivityCommonsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.subaru-connectivity-commons-to-repository-anchor.SatelliteNode",
+          "objectTypeApiName": "SatelliteNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "subaruConnectivityCommonsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "subaruConnectivityCommonsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.subaru-connectivity-commons-to-canonical-parent.SatelliteNode",
+          "objectTypeApiName": "SatelliteNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSubaru",
-    "description": "Ontology for an open, transparent, non-profit satellite connectivity commons modeling link budgets, coverage, orbital stewardship, and canonical Datom projections.",
-    "displayName": "Subaru Connectivity Commons Ontology",
+    "description": "Ontology for an open, transparent, non-profit satellite connectivity commons modelling link budgets, coverage zones, orbital stewardship, and canonical Datom projections.",
+    "displayName": "Subaru Connectivity Commons",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-subaru-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
